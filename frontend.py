@@ -17,7 +17,9 @@ if user_input:
     with st.chat_message('user'):
         st.text(user_input)
         st.session_state['history'].append({"role":"assistant","content":user_input})
+    
     with st.chat_message('assistant'):
+
         response=chatbot.invoke({"messages":HumanMessage(content=user_input)},config=config)
         st.text(response['messages'][-1].content)
         st.session_state['history'].append({"role":"assistant","content":response['messages'][-1].content})
